@@ -1,0 +1,4 @@
+.playwright-cli/
+.codex-video-frames/
+Thumbs.db
+.DS_Store

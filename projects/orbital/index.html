@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Orbital — Étude de cas OVHcloud | Mohammed Souissi</title>
+    <meta
+      name="description"
+      content="Étude de cas d’Orbital, une console SvelteKit sécurisée pour centraliser les accès OVHcloud et gérer un inventaire DNS."
+    />
+    <meta property="og:title" content="Orbital — Console DevSecOps OVHcloud" />
+    <meta
+      property="og:description"
+      content="Architecture, sécurité et démonstration d’une console de gestion OVHcloud construite avec SvelteKit."
+    />
+    <meta
+      property="og:image"
+      content="../../assets/projects/orbital/dashboard.png"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="orbital.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenu">Aller au contenu</a>
+    <header class="case-header">
+      <a
+        class="brand"
+        href="../../index.html#projects"
+        aria-label="Retour aux projets"
+        ><span>&lt;/&gt;</span> DevAlloper</a
+      >
+      <nav aria-label="Navigation de l’étude de cas">
+        <a href="#solution">Solution</a><a href="#architecture">Architecture</a
+        ><a href="#securite">Sécurité</a>
+      </nav>
+      <a class="back-link" href="../../index.html#projects"
+        >Portfolio <span aria-hidden="true">↗</span></a
+      >
+    </header>
+
+    <main id="contenu">
+      <section class="case-hero" aria-labelledby="case-title">
+        <div class="hero-copy">
+          <p class="eyebrow">01 · Cloud / DevSecOps</p>
+          <h1 id="case-title">Le cloud,<br /><em>sous contrôle.</em></h1>
+          <p class="lead">
+            Orbital centralise les accès OVHcloud, la synchronisation des zones
+            et un inventaire DNS modifiable dans une interface sécurisée.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="button primary"
+              href="https://github.com/souissimed/orbital-ovh-cloud-manager"
+              target="_blank"
+              rel="noreferrer"
+              >Voir le code <span>↗</span></a
+            ><a class="button secondary" href="#demo"
+              >Ouvrir la démo <span>↓</span></a
+            >
+          </div>
+        </div>
+        <dl class="project-facts">
+          <div>
+            <dt>Rôle</dt>
+            <dd>Conception & développement full-stack</dd>
+          </div>
+          <div>
+            <dt>Contexte</dt>
+            <dd>Reconstruction moderne d’un projet de fin d’études</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>SvelteKit · TypeScript · SQLite</dd>
+          </div>
+          <div>
+            <dt>Année</dt>
+            <dd>2026</dd>
+          </div>
+        </dl>
+      </section>
+
+      <figure class="hero-shot">
+        <img
+          src="../../assets/projects/orbital/dashboard.png"
+          alt="Vue d’ensemble d’Orbital avec quatre indicateurs, les zones surveillées et le journal d’activité"
+          width="1440"
+          height="1000"
+        />
+        <figcaption>
+          Données fictives et statut calculé à partir des connexions
+          disponibles.
+        </figcaption>
+      </figure>
+
+      <section class="story-section" id="solution">
+        <div>
+          <p class="eyebrow">Le problème</p>
+          <h2>Plusieurs accès,<br /><em>aucune vue centrale.</em></h2>
+        </div>
+        <div class="story-copy">
+          <p>
+            Gérer des applications OVH et leur patrimoine DNS oblige à jongler
+            entre identifiants techniques, endpoints et zones. Le défi était
+            d’offrir un point de contrôle clair sans exposer les secrets au
+            navigateur.
+          </p>
+          <p>
+            Orbital sépare les opérations fournisseur des mutations locales : la
+            connexion réelle vérifie les clés et synchronise la liste des zones,
+            tandis que l’édition DNS reste volontairement dans un inventaire
+            SQLite auditable.
+          </p>
+        </div>
+      </section>
+
+      <section class="capabilities" aria-labelledby="capabilities-title">
+        <div class="section-head">
+          <p class="eyebrow">Ce que j’ai construit</p>
+          <h2 id="capabilities-title">
+            Une console complète,<br /><em>sans masquer ses limites.</em>
+          </h2>
+        </div>
+        <div class="capability-grid">
+          <article>
+            <span>01</span>
+            <h3>Accès OVH</h3>
+            <p>
+              Profils chiffrés, vérification via <code>/me</code> et signature
+              des requêtes pour les endpoints européens, canadiens et
+              américains.
+            </p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Inventaire DNS</h3>
+            <p>
+              Zones, enregistrements et serveurs de noms avec validation,
+              contrôle de propriété et journalisation des changements.
+            </p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Démo isolée</h3>
+            <p>
+              Un espace fictif par visiteur, sans saisie de clés réelles,
+              supprimé automatiquement après 24 heures.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section
+        class="architecture"
+        id="architecture"
+        aria-labelledby="architecture-title"
+      >
+        <div class="section-head">
+          <p class="eyebrow">Architecture</p>
+          <h2 id="architecture-title">
+            Du navigateur<br /><em>à OVHcloud.</em>
+          </h2>
+        </div>
+        <div
+          class="flow"
+          role="img"
+          aria-label="Flux de données : interface Svelte 5 vers actions serveur SvelteKit, puis Drizzle et SQLite ou client signé et API OVHcloud"
+        >
+          <div>
+            <small>Interface</small><strong>Svelte 5</strong
+            ><span>Pages responsives</span>
+          </div>
+          <b aria-hidden="true">→</b>
+          <div>
+            <small>Serveur</small><strong>SvelteKit</strong
+            ><span>Actions protégées</span>
+          </div>
+          <b aria-hidden="true">→</b>
+          <div class="split-node">
+            <small>Données</small><strong>Drizzle / SQLite</strong
+            ><span>Inventaire local</span>
+          </div>
+          <b aria-hidden="true">+</b>
+          <div class="accent-node">
+            <small>Fournisseur</small><strong>API OVHcloud</strong
+            ><span>Lecture signée</span>
+          </div>
+        </div>
+        <p class="architecture-note">
+          Better Auth gère la session en parallèle ; Zod valide chaque entrée
+          avant que la logique métier n’accède à la persistance ou au
+          fournisseur.
+        </p>
+      </section>
+
+      <section class="security" id="securite" aria-labelledby="security-title">
+        <div>
+          <p class="eyebrow">Sécurité par défaut</p>
+          <h2 id="security-title">
+            Les secrets restent<br /><em>côté serveur.</em>
+          </h2>
+        </div>
+        <ul>
+          <li>
+            <strong>Sessions HTTP-only</strong
+            ><span
+              >Les identifiants de session ne sont pas accessibles au JavaScript
+              du navigateur.</span
+            >
+          </li>
+          <li>
+            <strong>AES-256-GCM</strong
+            ><span
+              >Application secret et consumer key sont chiffrés avant leur
+              insertion.</span
+            >
+          </li>
+          <li>
+            <strong>Validation & limites</strong
+            ><span
+              >Zod, rate limiting et contrôle de propriété protègent toutes les
+              mutations.</span
+            >
+          </li>
+          <li>
+            <strong>OIDC optionnel</strong
+            ><span
+              >Keycloak ou un fournisseur compatible peut être activé avec
+              PKCE.</span
+            >
+          </li>
+        </ul>
+      </section>
+
+      <section class="gallery" aria-labelledby="gallery-title">
+        <div class="section-head">
+          <p class="eyebrow">Interface</p>
+          <h2 id="gallery-title">
+            Pensée pour inspecter,<br /><em>puis agir.</em>
+          </h2>
+        </div>
+        <figure class="wide">
+          <img
+            src="../../assets/projects/orbital/dns.png"
+            alt="Console DNS d’Orbital affichant la zone orbital.example, ses enregistrements et ses serveurs de noms"
+            width="1440"
+            height="1000"
+          />
+          <figcaption>
+            La console DNS réunit sélection, métriques et opérations dans un
+            même contexte.
+          </figcaption>
+        </figure>
+        <div class="gallery-pair">
+          <figure>
+            <img
+              src="../../assets/projects/orbital/applications.png"
+              alt="Carte d’application OVH fictive avec clés masquées et actions de vérification"
+              width="1440"
+              height="1000"
+            />
+            <figcaption>
+              Les valeurs sensibles ne sont jamais renvoyées en clair.
+            </figcaption>
+          </figure>
+          <figure class="mobile-shot">
+            <img
+              src="../../assets/projects/orbital/dns-mobile.png"
+              alt="Version mobile de la console DNS Orbital"
+              width="390"
+              height="844"
+            />
+            <figcaption>
+              La même hiérarchie reste exploitable sur mobile.
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="limits" aria-labelledby="limits-title">
+        <p class="eyebrow">Périmètre assumé</p>
+        <h2 id="limits-title">
+          Une démo honnête,<br /><em>pas une production simulée.</em>
+        </h2>
+        <div>
+          <p>
+            La synchronisation OVH réelle est limitée à la lecture des zones.
+            Les créations et modifications DNS restent locales tant qu’un
+            workflow de confirmation, de permissions minimales et de retour
+            arrière n’est pas défini.
+          </p>
+          <p>
+            Le déploiement portfolio utilise SQLite sur un volume unique :
+            adapté à une démonstration, pas à une architecture horizontalement
+            scalable.
+          </p>
+        </div>
+      </section>
+
+      <section class="demo-cta" id="demo" aria-labelledby="demo-title">
+        <p class="eyebrow">Démonstration</p>
+        <h2 id="demo-title">Prêt à explorer<br /><em>Orbital ?</em></h2>
+        <p>
+          Le mode public sécurisé est implémenté et vérifié. La publication
+          Railway attend uniquement l’authentification du compte d’hébergement ;
+          le code et la configuration de déploiement sont disponibles sur
+          GitHub.
+        </p>
+        <div class="hero-actions">
+          <span class="button primary disabled" aria-disabled="true"
+            >Démo Railway — publication en attente</span
+          ><a
+            class="button secondary"
+            href="https://github.com/souissimed/orbital-ovh-cloud-manager"
+            target="_blank"
+            rel="noreferrer"
+            >Consulter le dépôt <span>↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand" href="../../index.html"
+        ><span>&lt;/&gt;</span> DevAlloper</a
+      >
+      <p>Conçu et développé par Mohammed Souissi · 2026</p>
+      <a href="#contenu">Retour en haut ↑</a>
+    </footer>
+  </body>
+</html>
